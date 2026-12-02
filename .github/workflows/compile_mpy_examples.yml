@@ -1,0 +1,42 @@
+name: Compile MicroPython sources
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Check out MicroPython compiler source
+        uses: actions/checkout@v4
+        with:
+          repository: micropython/micropython
+          ref: 44466c7d235161adcd6b3b65431aeb28edee32b9
+          path: micropython-src
+
+      - name: Build mpy-cross
+        run: make -C micropython-src/mpy-cross -j2
+
+      - name: Compile driver and device examples
+        shell: bash
+        run: |
+          compiler="$GITHUB_WORKSPACE/micropython-src/mpy-cross/build/mpy-cross"
+          output_dir="$RUNNER_TEMP/mpy-cross-output"
+          mkdir -p "$output_dir"
+
+          for source in \
+            micropython-radar-bgt60/*.py \
+            examples/distance_to_terminal/main.py \
+            examples/plot_range/main.py; do
+            output_name="$(printf '%s' "$source" | tr '/' '_').mpy"
+            echo "Compiling $source"
+            "$compiler" -march=armv7emsp -o "$output_dir/$output_name" "$source"
+          done
