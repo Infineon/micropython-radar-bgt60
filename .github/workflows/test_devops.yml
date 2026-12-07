@@ -1,0 +1,47 @@
+name: Test devops workflows
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+env:
+  DEVOPS_REF: add-reusable-workflows
+
+jobs:
+  compile:
+    uses: Infineon/micropython-devops/.github/workflows/compile-check.yml@add-reusable-workflows
+    with:
+      devops-ref: add-reusable-workflows
+
+  static-analysis:
+    uses: Infineon/micropython-devops/.github/workflows/static-analysis.yml@add-reusable-workflows
+
+  format:
+    uses: Infineon/micropython-devops/.github/workflows/format-check.yml@add-reusable-workflows
+
+  spelling:
+    uses: Infineon/micropython-devops/.github/workflows/spell-check.yml@add-reusable-workflows
+
+  commit-messages:
+    uses: Infineon/micropython-devops/.github/workflows/commit-message-check.yml@add-reusable-workflows
+    with:
+      devops-ref: add-reusable-workflows
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    uses: Infineon/micropython-devops/.github/workflows/release.yml@add-reusable-workflows
+    with:
+      devops-ref: add-reusable-workflows
+
+  sync-templates:
+    if: github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: Infineon/micropython-devops/.github/workflows/sync-driver-templates.yml@add-reusable-workflows
+    with:
+      devops-ref: add-reusable-workflows
