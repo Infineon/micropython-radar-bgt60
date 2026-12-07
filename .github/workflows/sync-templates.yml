@@ -1,0 +1,13 @@
+name: Sync templates
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  sync:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: Infineon/micropython-devops/.github/workflows/sync-driver-templates.yml@main
