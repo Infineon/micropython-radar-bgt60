@@ -206,7 +206,7 @@ class BGT60TRxxModule:
     data = self.spi.read(CONST.BYTE_SIZE, addr)
     self.cs.on()
 
-    # Check if Error Occured
+    # Check if Error Occurred
     status = data[0] & 0x0F
     if status not in self._VALID_GSR0_VALUES:
       raise Exception(

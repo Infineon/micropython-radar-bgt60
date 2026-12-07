@@ -169,7 +169,7 @@ BYTE_SIZE                = const(4)
 
 # FIFO burst mode enable command
 # ===========================
-# 0xFF = Adress; 
+# 0xFF = Address; 
 # FIFO-Address is shifted by (<< 1)
 # Address 0x60 << 1 = 0xC0
 # But when accessing this address, spi returns error!

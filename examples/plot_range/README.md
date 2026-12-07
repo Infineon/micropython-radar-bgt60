@@ -19,7 +19,7 @@ The server-program (runs on PC) uses this and plots the results.
 
  Terminal output consisting of:
  1) Time needed for function
- 2) String fft to show, that fft data will be transfered next
+ 2) String fft to show, that fft data will be transferred next
  3) Transmitted data: Format of single packet = \<distance in cm>,\<value>;
  4) For the threshold function: the string "threshold" will be send before.
  > \>Function readFIFO Time = 62.426ms
