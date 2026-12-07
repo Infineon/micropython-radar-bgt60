@@ -12,6 +12,9 @@ on:
   schedule:
     - cron: '30 4 * * 5' # Run every Friday at 4:30 AM UTC
 
+permissions:
+  contents: read
+
 jobs:
   linkChecker:
     uses: Infineon/makers-devops/.github/workflows/check_links.yml@main
