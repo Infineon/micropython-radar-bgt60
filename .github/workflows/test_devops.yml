@@ -15,6 +15,7 @@ jobs:
     uses: Infineon/micropython-devops/.github/workflows/compile-check.yml@add-reusable-workflows
     with:
       devops-ref: add-reusable-workflows
+      march: armv7emsp
 
   static-analysis:
     uses: Infineon/micropython-devops/.github/workflows/static-analysis.yml@add-reusable-workflows
