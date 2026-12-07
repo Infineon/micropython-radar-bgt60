@@ -1,5 +1,0 @@
-blank_issues_enabled: true
-contact_links:
-  - name: Report a security vulnerability
-    url: https://github.com/Infineon/micropython-radar-bgt60/blob/main/SECURITY.md
-    about: Please follow the private reporting instructions; do not file a public issue.
