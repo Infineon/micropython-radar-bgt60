@@ -1,0 +1,17 @@
+name: Spelling
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spelling-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  spelling:
+    uses: Infineon/micropython-devops/.github/workflows/spell-check.yml@main

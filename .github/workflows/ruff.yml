@@ -1,0 +1,17 @@
+name: Ruff
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ruff-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  ruff:
+    uses: Infineon/micropython-devops/.github/workflows/ruff.yml@main
