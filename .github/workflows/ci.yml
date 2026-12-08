@@ -18,11 +18,8 @@ jobs:
     with:
       march: armv7emsp
 
-  static-analysis:
-    uses: Infineon/micropython-devops/.github/workflows/static-analysis.yml@main
-
-  format:
-    uses: Infineon/micropython-devops/.github/workflows/format-check.yml@main
+  ruff:
+    uses: Infineon/micropython-devops/.github/workflows/ruff.yml@main
 
   spelling:
     uses: Infineon/micropython-devops/.github/workflows/spell-check.yml@main
