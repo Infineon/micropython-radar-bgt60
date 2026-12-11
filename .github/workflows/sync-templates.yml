@@ -3,7 +3,7 @@ name: Sync templates
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "0 6 1 * *"
 
 jobs:
   sync:
@@ -11,3 +11,10 @@ jobs:
       contents: write
       pull-requests: write
     uses: Infineon/micropython-devops/.github/workflows/sync-driver-templates.yml@main
+    with:
+      update-files: |
+        ruff.toml
+        .codespellrc
+      ignore-files: |
+        CONTRIBUTING.md
+        CODE_CONVENTIONS.md
