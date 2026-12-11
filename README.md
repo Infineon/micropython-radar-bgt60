@@ -109,7 +109,7 @@ spi_interface = SPI(
         miso=PIN_MISO)
 
 # Create Instance
-# An optonal parameter can be used to configure
+# An optional parameter can be used to configure
 # the Interrupt-Request to a user-defined function
 radar_sensor = BGT.BGT60TRxxModule(<wordsize>, <optional function>)
 radar_sensor = BGT.BGT60TRxxModule(<wordsize>, spi_interface, Pin(PIN_CS), Pin(PIN_RESET), Pin(PIN_IRQ))

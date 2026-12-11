@@ -1,0 +1,17 @@
+name: Commit messages
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commit-messages-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  commit-messages:
+    uses: Infineon/micropython-devops/.github/workflows/commit-message-check.yml@main

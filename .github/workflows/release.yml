@@ -1,0 +1,13 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    uses: Infineon/micropython-devops/.github/workflows/release.yml@main
+    with:
+      march: armv7emsp

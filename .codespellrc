@@ -1,0 +1,6 @@
+[codespell]
+count =
+quiet-level = 3
+skip = .git,build,lib
+ignore-regex = \b[A-Z]{3}\b
+ignore-words-list = asend,deques,dout,emac,extint,hsi,iput,mis,notin,numer,ser,shft,som,synopsys,technic,ure,curren
