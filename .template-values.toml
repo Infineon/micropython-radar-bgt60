@@ -1,3 +1,0 @@
-REPO_URL = "https://github.com/Infineon/micropython-radar-bgt60"
-DEVICE_NAME = "BGT60TR13C radar sensor"
-BUS = "SPI"
