@@ -4,7 +4,7 @@ Thanks for your interest in contributing to this project!
 
 We welcome improvements of all sizes, from typo fixes to new features. The best way to start is to align early with the maintainers so everyone agrees on scope, intent, and approach.
 
-1. Start by aligning on scope through a GitHub [issue](https://github.com/Infineon/micropython-radar-bgt60/issues) or [discussion](https://github.com/Infineon/micropython-radar-bgt60/discussions).
+1. Start by aligning on scope through a GitHub [issue](https://github.com/Infineon/micropython-radar-bgt60/issues).
 2. Set up a MicroPython board by following the setup instructions in the [README](README.md).
 3. Follow the coding, commit message, and validation requirements in [CODE_CONVENTIONS.md](CODE_CONVENTIONS.md).
 4. Ensure your changes pass the [CI checks](https://github.com/Infineon/micropython-radar-bgt60/actions).
